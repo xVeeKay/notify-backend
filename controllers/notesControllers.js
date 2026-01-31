@@ -11,7 +11,7 @@ const addNote=async(req,res)=>{
     try {
         const {title,content,tags,pinned}=req.body
         const tagsArray=tags?tags.split(",").map(t=>t.trim()).filter(Boolean):[]
-        const note=await Note.create({title:title.trim(),content:content.trim(),tags:tagsArray,pinned})
+        const note=await Note.create({title:title.trim(),content:content.trim(),tags:tagsArray,pinned,user:req.user._id})
         res.json({note,success:true})
     } catch (error) {
         console.log("error while creating note, ",error)
