@@ -1,7 +1,9 @@
 import Note from '../models/note.model.js'
+import User from '../models/user.model.js'
 
 const getNotes=async(req,res)=>{
-    const notes=await Note.find()
+    const user=await User.findOne({email:req.user.email})
+    const notes=await Note.find({user:user._id})
     res.json({notes,success:true});
 }
 
