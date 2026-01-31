@@ -10,7 +10,7 @@ dotenv.config()
 app.use(cors({
     origin: [
     "http://localhost:5173",
-    "https://your-frontend.vercel.app"
+    "https://frontend-notfiy-8bqv.vercel.app"
   ],
     credentials:true
 }))
